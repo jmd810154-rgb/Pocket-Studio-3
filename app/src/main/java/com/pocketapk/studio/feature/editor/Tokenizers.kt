@@ -9,12 +9,17 @@ package com.pocketapk.studio.feature.editor
  */
 internal object KotlinTokenizer {
 
+    // Kotlin raw (triple-quoted) strings cannot contain a literal `"""`
+    // sequence without terminating early, so the three-quote marker used
+    // by the RAW_STRING regex branch below is built via interpolation.
+    private const val TQ = "\"\"\""
+
     private val TOKEN_PATTERN = Regex(
         """
         (?<LINE_COMMENT>//[^\n]*) |
         (?<BLOCK_COMMENT>/\*[\s\S]*?\*/) |
         (?<STRING>"(?:\\.|[^"\\])*") |
-        (?<RAW_STRING>"""(?:[\s\S]*?)""") |
+        (?<RAW_STRING>$TQ(?:[\s\S]*?)$TQ) |
         (?<CHAR>'(?:\\.|[^'\\])') |
         (?<ANNOTATION>@\w[\w.]*) |
         (?<NUMBER>\b\d[\d_]*\.?\d*([eE][+-]?\d+)?[fFlLdD]?\b) |
@@ -52,9 +57,7 @@ internal object KotlinTokenizer {
         var pos = 0
         while (pos < text.length) {
             val m = TOKEN_PATTERN.find(text, pos) ?: break
-            // Skip whitespace between tokens.
             if (m.range.first != pos) {
-                // Direct advancement to next match.
                 pos = m.range.first
             }
             val namedGroups = m.groups as MatchNamedGroupCollection
@@ -276,12 +279,4 @@ internal object PropertiesTokenizer {
         }
         return out
     }
-}
-
-private fun <T> List<T>.firstNotNullOrNull(transform: (T) -> T?): T? {
-    for (item in this) {
-        val r = transform(item)
-        if (r != null) return r
-    }
-    return null
 }
