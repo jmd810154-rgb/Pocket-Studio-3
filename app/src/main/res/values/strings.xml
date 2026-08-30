@@ -1,0 +1,60 @@
+<resources>
+    <string name="app_name">Pocket APK Studio</string>
+
+    <!-- Navigation -->
+    <string name="nav_home">Home</string>
+    <string name="nav_editor">Editor</string>
+    <string name="nav_build">Build</string>
+    <string name="nav_run">Run</string>
+    <string name="nav_logcat">Logcat</string>
+    <string name="nav_apk">APK Outputs</string>
+    <string name="nav_settings">Settings</string>
+
+    <!-- Common -->
+    <string name="action_create">Create</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_save">Save</string>
+    <string name="action_open">Open</string>
+    <string name="action_delete">Delete</string>
+    <string name="action_rename">Rename</string>
+    <string name="action_refresh">Refresh</string>
+    <string name="action_build">Build Debug APK</string>
+    <string name="action_run">Run</string>
+    <string name="action_install">Install</string>
+    <string name="action_export">Export</string>
+    <string name="action_share">Share</string>
+    <string name="action_continue">Continue</string>
+
+    <!-- Build -->
+    <string name="build_status_idle">Idle</string>
+    <string name="build_status_preparing">Preparing project…</string>
+    <string name="build_status_checking_environment">Checking environment…</string>
+    <string name="build_status_running_gradle">Running Gradle…</string>
+    <string name="build_status_compiling">Compiling sources…</string>
+    <string name="build_status_processing_resources">Processing resources…</string>
+    <string name="build_status_packaging">Packaging APK…</string>
+    <string name="build_status_signing">Signing APK…</string>
+    <string name="build_status_successful">Build successful</string>
+    <string name="build_status_failed">Build failed</string>
+    <string name="build_status_cancelled">Build cancelled</string>
+
+    <!-- Foreground service -->
+    <string name="build_service_channel_name">Build Service</string>
+    <string name="build_service_channel_desc">Notifications for active APK builds</string>
+    <string name="build_service_title">Building APK…</string>
+    <string name="build_service_text">Pocket APK Studio is building a Debug APK</string>
+
+    <!-- Errors -->
+    <string name="err_sdk_missing">Android SDK not detected</string>
+    <string name="err_jdk_missing">JDK not detected</string>
+    <string name="err_gradle_missing">Gradle not detected</string>
+    <string name="err_build_tools_missing">Build Tools not detected</string>
+    <string name="err_storage_low">Insufficient storage to build</string>
+    <string name="err_apk_missing">APK file not found after build</string>
+    <string name="err_install_blocked">APK installation was blocked</string>
+    <string name="err_install_failed">APK installation failed</string>
+
+    <!-- Validation -->
+    <string name="val_ok">Project is valid</string>
+    <string name="val_failed">Project validation failed</string>
+</resources>

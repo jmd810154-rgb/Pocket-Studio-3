@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Backup rules — exclude build caches and Gradle caches so backups stay small. -->
+<full-backup-content>
+    <exclude domain="file" path="build_cache/" />
+    <exclude domain="file" path="projects/*/build/" />
+    <exclude domain="file" path="projects/*/.gradle/" />
+</full-backup-content>

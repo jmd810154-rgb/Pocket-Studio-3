@@ -1,0 +1,10 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Darker variant for night mode (already our default, but kept
+         for completeness and Material You overrides). -->
+    <style name="Theme.PocketApkStudio" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/md_theme_background</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar" tools:targetApi="m">false</item>
+    </style>
+</resources>

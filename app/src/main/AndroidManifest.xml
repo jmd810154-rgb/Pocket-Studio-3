@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!--
+        Pocket APK Studio — permissions.
+        We deliberately keep this list minimal and explain each entry:
+          - REQUEST_INSTALL_PACKAGES : Required to install the Debug APK the
+            user just built. The user is always shown the system install
+            confirmation dialog before any install proceeds.
+          - READ_EXTERNAL_STORAGE / WRITE_EXTERNAL_STORAGE : Legacy storage
+            access on API <= 28 only. On API 29+ we exclusively use SAF /
+            app-specific storage; these permissions are ignored.
+          - QUERY_ALL_PACKAGES : Needed so the in-app "Run / Open App" can
+            resolve the user-built app's launch intent. Declared explicitly
+            because Android 11+ package visibility rules otherwise hide it.
+          - FOREGROUND_SERVICE + FOREGROUND_SERVICE_DATA_SYNC : A build can
+            run for tens of seconds; we keep it alive via a foreground service
+            of type dataSync so the OS does not kill an active build.
+          - POST_NOTIFICATIONS : Build progress / completion notifications
+            (Android 13+).
+          - WAKE_LOCK : Keep the device awake during an active build so a
+            long Gradle build is not aborted by doze.
+    -->
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE"
+        android:maxSdkVersion="28" />
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE"
+        android:maxSdkVersion="28" />
+    <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES"
+        tools:ignore="QueryAllPackagesPermission" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+
+    <application
+        android:name=".PocketApkStudioApp"
+        android:allowBackup="true"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.PocketApkStudio"
+        android:largeHeap="true"
+        android:requestLegacyExternalStorage="false"
+        tools:targetApi="34">
+
+        <!-- FileProvider for sharing/exporting APKs to other apps or the
+             system package installer. -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_provider_paths" />
+        </provider>
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:configChanges="orientation|screenSize|screenLayout|keyboardHidden|uiMode"
+            android:windowSoftInputMode="adjustResize"
+            android:theme="@style/Theme.PocketApkStudio">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- Foreground service that keeps an active Gradle build alive and
+             surfaces progress as a user-visible notification. -->
+        <service
+            android:name=".buildengine.BuildForegroundService"
+            android:exported="false"
+            android:foregroundServiceType="dataSync" />
+
+    </application>
+</manifest>

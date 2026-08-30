@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- FileProvider paths — only app-private output dirs are exposed for
+     APK sharing / installation. We deliberately do NOT expose external
+     storage roots here. -->
+<paths>
+    <files-path name="projects" path="projects/" />
+    <files-path name="apk_outputs" path="apk_outputs/" />
+    <cache-path name="build_cache" path="build_cache/" />
+</paths>
